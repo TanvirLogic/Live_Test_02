@@ -27,12 +27,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _getProductList() async {
-    _productList.clear();
+    // _productList.clear();
     _getProductInProgress = true;
     setState(() {});
 
-    Uri uri = Uri.parse(Urls.getProductsUrl);
-    Response response = await get(uri);
+    Uri uri = Uri.parse(Urls.getProductsUrl); ///
+    Response response = await get(uri); /// yes / no
 
     debugPrint(response.statusCode.toString());
     debugPrint(response.body);
@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final decodedJson = jsonDecode(response.body);
       for (Map<String, dynamic> productJson in decodedJson['data']) {
         ProductModel productModel = ProductModel.fromJson(productJson);
-        _productList.add(productModel);
+        _productList.add(productModel); ///
       }
     }
     _getProductInProgress = false;
